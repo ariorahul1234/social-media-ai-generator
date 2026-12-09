@@ -1,0 +1,3 @@
+# Known false positive: a placeholder JWT secret used only by the automated tests in the first commit.
+# It never protected anything real; the tests now generate a random value at runtime.
+8a02ddf50b76844331e9b219b602baa12972eaf1:backend/tests/conftest.py:generic-api-key:20

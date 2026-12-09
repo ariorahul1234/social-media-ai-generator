@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 import shutil
 import subprocess
 import tempfile
@@ -17,7 +18,8 @@ os.environ.update(
         "TASK_BACKEND": "sync",
         "AI_PROVIDER": "mock",
         "OPENAI_API_KEY": "",
-        "JWT_SECRET": "test-secret-that-is-long-enough-for-hs256-0123",
+        # Random per run, so no secret-looking literal lives in the repository.
+        "JWT_SECRET": secrets.token_urlsafe(48),
         "DB_AUTO_MIGRATE": "true",
         "MAX_UPLOAD_MB": "5",
         "FRAME_SAMPLE_COUNT": "3",
