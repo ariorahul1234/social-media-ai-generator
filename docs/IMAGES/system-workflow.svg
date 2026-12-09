@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Upload-to-results workflow of the Social Media AI Generator">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12.5px; fill: #334155; }
+      .n { font-size: 13px; font-weight: 700; fill: #fff; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arr); }
+      .user { fill: #eef4ff; stroke: #4f6ef7; stroke-width: 2; }
+      .work { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2; }
+      .ai { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; }
+      .done { fill: #ecfdf5; stroke: #059669; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1240" height="640" fill="#ffffff"/>
+  <text x="20" y="34" font-size="22" font-weight="700" fill="#0f172a">Upload-to-results workflow</text>
+  <text x="20" y="56" font-size="13" fill="#475569">Blue = you · Purple = background processing · Orange = AI provider calls · Green = review. Nothing is ever posted to social platforms.</text>
+
+  <!-- Row 1: user input -->
+  <g>
+    <rect class="user" x="40" y="80" width="240" height="72" rx="12"/>
+    <circle cx="62" cy="102" r="12" fill="#4f6ef7"/><text class="n" x="62" y="107" text-anchor="middle">1</text>
+    <text class="t" x="82" y="107">Upload a video</text>
+    <text class="s" x="62" y="134">MP4 / MOV / WebM… with progress</text>
+
+    <rect class="user" x="340" y="80" width="240" height="72" rx="12"/>
+    <circle cx="362" cy="102" r="12" fill="#4f6ef7"/><text class="n" x="362" y="107" text-anchor="middle">2</text>
+    <text class="t" x="382" y="107">Optional context</text>
+    <text class="s" x="362" y="134">Topic, audience, language, tone, notes</text>
+
+    <rect class="user" x="640" y="80" width="240" height="72" rx="12"/>
+    <circle cx="662" cy="102" r="12" fill="#4f6ef7"/><text class="n" x="662" y="107" text-anchor="middle">3</text>
+    <text class="t" x="682" y="107">Choose platforms</text>
+    <text class="s" x="662" y="134">YouTube (Shorts/long), IG, TikTok, FB</text>
+
+    <rect class="work" x="940" y="80" width="260" height="72" rx="12"/>
+    <circle cx="962" cy="102" r="12" fill="#7c3aed"/><text class="n" x="962" y="107" text-anchor="middle">4</text>
+    <text class="t" x="982" y="107">Validate &amp; store privately</text>
+    <text class="s" x="962" y="134">Type, size, magic bytes, ffprobe</text>
+
+    <path class="line" d="M280,116 L336,116"/>
+    <path class="line" d="M580,116 L636,116"/>
+    <path class="line" d="M880,116 L936,116"/>
+  </g>
+
+  <!-- Worker group -->
+  <rect x="20" y="186" width="1200" height="236" rx="16" fill="none" stroke="#7c3aed" stroke-dasharray="6 6"/>
+  <text x="36" y="208" font-size="13" font-weight="700" fill="#6d28d9">Background job (Celery worker, or in-process thread for local dev) — progress is shown live in the app</text>
+  <path class="line" d="M1070,152 L1070,172 L160,172 L160,246"/>
+
+  <rect class="work" x="40" y="250" width="240" height="80" rx="12"/>
+  <circle cx="62" cy="272" r="12" fill="#7c3aed"/><text class="n" x="62" y="277" text-anchor="middle">5</text>
+  <text class="t" x="82" y="277">FFmpeg preprocessing</text>
+  <text class="s" x="62" y="302">Extract mono audio, sample N</text>
+  <text class="s" x="62" y="320">evenly spaced frames, thumbnail</text>
+
+  <rect class="ai" x="340" y="226" width="240" height="66" rx="12"/>
+  <circle cx="362" cy="248" r="12" fill="#ea580c"/><text class="n" x="362" y="253" text-anchor="middle">6a</text>
+  <text class="t" x="382" y="253">Transcribe speech</text>
+  <text class="s" x="362" y="278">Skipped honestly if no audio</text>
+
+  <rect class="ai" x="340" y="310" width="240" height="66" rx="12"/>
+  <circle cx="362" cy="332" r="12" fill="#ea580c"/><text class="n" x="362" y="337" text-anchor="middle">6b</text>
+  <text class="t" x="382" y="337">Analyse sampled frames</text>
+  <text class="s" x="362" y="362">Only visible facts + on-screen text</text>
+
+  <rect class="work" x="640" y="250" width="240" height="80" rx="12"/>
+  <circle cx="662" cy="272" r="12" fill="#7c3aed"/><text class="n" x="662" y="277" text-anchor="middle">7</text>
+  <text class="t" x="682" y="277">Content brief</text>
+  <text class="s" x="662" y="302">Evidence + your context + warnings</text>
+  <text class="s" x="662" y="320">(missing evidence is recorded)</text>
+
+  <rect class="ai" x="940" y="250" width="260" height="80" rx="12"/>
+  <circle cx="962" cy="272" r="12" fill="#ea580c"/><text class="n" x="962" y="277" text-anchor="middle">8</text>
+  <text class="t" x="982" y="277">Generate drafts</text>
+  <text class="s" x="962" y="302">One prompt + schema per platform,</text>
+  <text class="s" x="962" y="320">validated and repaired if needed</text>
+
+  <path class="line" d="M280,282 L336,262"/>
+  <path class="line" d="M280,300 L336,342"/>
+  <path class="line" d="M580,260 L636,282"/>
+  <path class="line" d="M580,342 L636,302"/>
+  <path class="line" d="M880,290 L936,290"/>
+  <path class="line" d="M1070,330 L1070,452 L160,452 L160,476"/>
+
+  <!-- Row 3: review -->
+  <rect class="done" x="40" y="480" width="240" height="80" rx="12"/>
+  <circle cx="62" cy="502" r="12" fill="#059669"/><text class="n" x="62" y="507" text-anchor="middle">9</text>
+  <text class="t" x="82" y="507">Review &amp; edit</text>
+  <text class="s" x="62" y="532">Every field editable; regenerate</text>
+  <text class="s" x="62" y="550">a platform or a single field</text>
+
+  <rect class="done" x="340" y="480" width="240" height="80" rx="12"/>
+  <circle cx="362" cy="502" r="12" fill="#059669"/><text class="n" x="362" y="507" text-anchor="middle">10</text>
+  <text class="t" x="382" y="507">Copy or export</text>
+  <text class="s" x="362" y="532">Copy a field, copy all, or download</text>
+  <text class="s" x="362" y="550">Markdown/JSON; you post it yourself</text>
+
+  <rect class="done" x="640" y="480" width="240" height="80" rx="12"/>
+  <circle cx="662" cy="502" r="12" fill="#059669"/><text class="n" x="662" y="507" text-anchor="middle">11</text>
+  <text class="t" x="682" y="507">Saved in history</text>
+  <text class="s" x="662" y="532">Reopen any time, or delete video</text>
+  <text class="s" x="662" y="550">and all derived data</text>
+
+  <path class="line" d="M280,520 L336,520"/>
+  <path class="line" d="M580,520 L636,520"/>
+
+  <rect x="940" y="480" width="260" height="80" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1070" y="512" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">No automatic publishing</text>
+  <text x="1070" y="536" text-anchor="middle" font-size="12.5" fill="#7f1d1d">No social account connections,</text>
+  <text x="1070" y="553" text-anchor="middle" font-size="12.5" fill="#7f1d1d">scheduling or posting APIs</text>
+
+  <text x="20" y="612" font-size="12" fill="#64748b">If transcription or visual analysis is unavailable (no audio, mock mode, provider error), the step is marked as such and drafts use only the remaining evidence.</text>
+</svg>

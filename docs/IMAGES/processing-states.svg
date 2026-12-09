@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Processing states: uploaded, queued, processing, analyzed, generating, completed and failed">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .h { font-size: 15px; font-weight: 700; }
+      .s { font-size: 12px; fill: #334155; }
+      .l { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#a); }
+      .f { stroke: #dc2626; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#r); }
+    </style>
+  </defs>
+  <rect width="1240" height="600" fill="#ffffff"/>
+  <text x="20" y="34" font-size="22" font-weight="700" fill="#0f172a">Processing states</text>
+  <text x="20" y="56" font-size="13" fill="#475569">The coloured badge on the generation page and in History shows the current state. The page refreshes itself every 2 seconds while work is running.</text>
+
+  <!-- states: x positions -->
+  <g>
+    <rect x="20" y="100" width="170" height="64" rx="32" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text class="h" x="105" y="138" text-anchor="middle" fill="#334155">Uploaded</text>
+    <rect x="225" y="100" width="170" height="64" rx="32" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text class="h" x="310" y="138" text-anchor="middle" fill="#075985">Queued</text>
+    <rect x="430" y="100" width="170" height="64" rx="32" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text class="h" x="515" y="138" text-anchor="middle" fill="#3730a3">Processing</text>
+    <rect x="635" y="100" width="170" height="64" rx="32" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text class="h" x="720" y="138" text-anchor="middle" fill="#5b21b6">Analyzed</text>
+    <rect x="840" y="100" width="170" height="64" rx="32" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+    <text class="h" x="925" y="138" text-anchor="middle" fill="#3730a3">Generating</text>
+    <rect x="1045" y="100" width="175" height="64" rx="32" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text class="h" x="1132" y="138" text-anchor="middle" fill="#065f46">Completed ✓</text>
+    <path class="l" d="M190,132 L221,132"/>
+    <path class="l" d="M395,132 L426,132"/>
+    <path class="l" d="M600,132 L631,132"/>
+    <path class="l" d="M805,132 L836,132"/>
+    <path class="l" d="M1010,132 L1041,132"/>
+  </g>
+
+  <!-- descriptions -->
+  <text class="s" x="25" y="190">File passed validation and is</text>
+  <text class="s" x="25" y="206">stored privately.</text>
+  <text class="s" x="262" y="190">Waiting for a</text>
+  <text class="s" x="262" y="206">free worker.</text>
+  <text class="s" x="435" y="190">Reading video · sampling frames</text>
+  <text class="s" x="435" y="206">· transcribing · analysing visuals</text>
+  <text class="s" x="435" y="222">· building the brief (progress %)</text>
+  <text class="s" x="640" y="190">Transcript, visual summary and</text>
+  <text class="s" x="640" y="206">limitations are saved.</text>
+  <text class="s" x="845" y="190">Writing one draft per selected</text>
+  <text class="s" x="845" y="206">platform / YouTube format.</text>
+  <text class="s" x="1050" y="190">Drafts ready to review, edit,</text>
+  <text class="s" x="1050" y="206">copy and export.</text>
+
+  <!-- failed -->
+  <rect x="520" y="330" width="200" height="64" rx="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text class="h" x="620" y="368" text-anchor="middle" fill="#991b1b">Failed !</text>
+  <path class="f" d="M515,232 C515,280 560,300 590,326"/>
+  <path class="f" d="M925,164 C925,300 790,362 724,362"/>
+  <path d="M620,394 C620,480 245,470 245,168" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+  <rect x="380" y="440" width="190" height="30" rx="15" fill="#059669"/>
+  <text x="475" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Retry (recoverable errors)</text>
+
+  <g transform="translate(760,300)">
+    <rect width="460" height="230" rx="12" fill="#fff" stroke="#fecaca"/>
+    <text x="16" y="28" font-size="14" font-weight="700" fill="#991b1b">What a failure looks like</text>
+    <text class="s" x="16" y="52">A red panel shows the message, an error code and the stage.</text>
+    <text class="s" x="16" y="74" font-weight="700">Recoverable → Retry button, e.g.:</text>
+    <text class="s" x="28" y="94">• insufficient_evidence – no speech/visuals and no topic: add one</text>
+    <text class="s" x="28" y="112">• ai_timeout / ai_rate_limited – provider busy, try again</text>
+    <text class="s" x="28" y="130">• interrupted – server restarted during processing</text>
+    <text class="s" x="16" y="156" font-weight="700">Not recoverable → delete and upload again, e.g.:</text>
+    <text class="s" x="28" y="176">• invalid_media / too_long – file is not usable</text>
+    <text class="s" x="28" y="194">• storage_missing – stored file was removed</text>
+    <text class="s" x="16" y="218">Retrying never erases drafts for other platforms.</text>
+  </g>
+
+  <text x="20" y="580" font-size="12" fill="#64748b">"Generate more platforms" and "Regenerate" reuse the saved analysis — the video is not processed again.</text>
+</svg>

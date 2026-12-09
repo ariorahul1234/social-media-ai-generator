@@ -1,0 +1,64 @@
+# Full stack: PostgreSQL + Redis + API + Celery worker + Next.js frontend.
+#   cp .env.example .env    # then edit values (at least JWT_SECRET; OPENAI_API_KEY for real AI)
+#   docker compose up --build
+# App: http://localhost:3000   API docs: http://localhost:8000/docs
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smag
+      POSTGRES_PASSWORD: smag-local-only
+      POSTGRES_DB: smag
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smag"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://smag:smag-local-only@postgres:5432/smag
+      REDIS_URL: redis://redis:6379/0
+      TASK_BACKEND: celery
+      STORAGE_DIR: /app/data/storage
+      CORS_ORIGINS: http://localhost:3000
+    volumes: [media:/app/data]
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: ./backend
+    command: celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=2
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://smag:smag-local-only@postgres:5432/smag
+      REDIS_URL: redis://redis:6379/0
+      TASK_BACKEND: celery
+      STORAGE_DIR: /app/data/storage
+      DB_AUTO_MIGRATE: "false"
+    volumes: [media:/app/data]  # local storage must be shared with the API
+    depends_on:
+      api: { condition: service_started }
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  media:
